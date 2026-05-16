@@ -31,7 +31,7 @@
                     android:id="@+id/terminal_surface_container"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@color/black"
+                    android:background="@color/terminal_surface_translucent_background"
                     android:orientation="vertical">
 
                     <com.termux.view.TerminalView
@@ -69,6 +69,7 @@
                 android:orientation="vertical">
 
                 <LinearLayout
+                    android:id="@+id/left_drawer_header"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -101,24 +102,57 @@
                         app:tint="?attr/termuxActivityDrawerImageTint" />
                 </LinearLayout>
 
-                <ListView
-                    android:id="@+id/terminal_sessions_list"
-                    android:layout_width="match_parent"
-                    android:layout_height="280dp"
-                    android:layout_gravity="top"
-                    android:choiceMode="singleChoice"
-                    android:longClickable="true" />
-
                 <LinearLayout
-                    android:id="@+id/toolbox_container"
+                    android:id="@+id/left_drawer_sections_container"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
-                    android:layout_margin="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/toolbox_inline_background"
-                    android:orientation="vertical" />
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/toggle_session_list_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="18dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:text="@string/session_list_expanded"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="8sp" />
+
+                    <ListView
+                        android:id="@+id/terminal_sessions_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="280dp"
+                        android:layout_gravity="top"
+                        android:choiceMode="singleChoice"
+                        android:longClickable="true" />
+
+                    <TextView
+                        android:id="@+id/toggle_toolbox_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="18dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:text="@string/toolbox_expanded"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="8sp" />
+
+                    <LinearLayout
+                        android:id="@+id/toolbox_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_margin="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/toolbox_inline_background"
+                        android:orientation="vertical" />
+                </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/left_drawer_actions"
                     style="?android:attr/buttonBarStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
