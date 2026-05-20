@@ -1,8 +1,5 @@
-diff --git a/Xext/shm.c b/Xext/shm.c
-index 071bd1a41..011969283 100644
---- a/Xext/shm.c
-+++ b/Xext/shm.c
-@@ -193,6 +193,10 @@ CheckForShmSyscall(void)
++++ ./Xext/shm.c
+@@ -193,6 +193,10 @@
  
  #endif
  
@@ -13,11 +10,8 @@ index 071bd1a41..011969283 100644
  static Bool
  ShmCloseScreen(ScreenPtr pScreen)
  {
-diff --git a/Xext/shmint.h b/Xext/shmint.h
-index 9dadea756..e4e6f4db6 100644
---- a/Xext/shmint.h
-+++ b/Xext/shmint.h
-@@ -80,6 +80,8 @@ typedef struct _ShmDesc {
++++ ./Xext/shmint.h
+@@ -80,6 +80,8 @@
  #define SHMDESC_IS_FD(shmdesc)  (0)
  #endif
  
@@ -26,11 +20,8 @@ index 9dadea756..e4e6f4db6 100644
  extern _X_EXPORT void
   ShmRegisterFuncs(ScreenPtr pScreen, ShmFuncsPtr funcs);
  
-diff --git a/dix/dixutils.c b/dix/dixutils.c
-index 331ccfb96..195765b3e 100644
---- a/dix/dixutils.c
-+++ b/dix/dixutils.c
-@@ -506,18 +506,25 @@ InitBlockAndWakeupHandlers(void)
++++ ./dix/dixutils.c
+@@ -506,18 +506,25 @@
  
  WorkQueuePtr workQueue;
  static WorkQueuePtr *workQueueLast = &workQueue;
@@ -56,7 +47,7 @@ index 331ccfb96..195765b3e 100644
  }
  
  void
-@@ -525,6 +532,7 @@ ProcessWorkQueue(void)
+@@ -525,6 +532,7 @@
  {
      WorkQueuePtr q, *p;
  
@@ -64,7 +55,7 @@ index 331ccfb96..195765b3e 100644
      p = &workQueue;
      /*
       * Scan the work queue once, calling each function.  Those
-@@ -533,16 +541,20 @@ ProcessWorkQueue(void)
+@@ -533,16 +541,20 @@
       * QueueWorkProc.
       */
      while ((q = *p)) {
@@ -85,7 +76,7 @@ index 331ccfb96..195765b3e 100644
  }
  
  void
-@@ -550,6 +562,7 @@ ProcessWorkQueueZombies(void)
+@@ -550,6 +562,7 @@
  {
      WorkQueuePtr q, *p;
  
@@ -93,7 +84,7 @@ index 331ccfb96..195765b3e 100644
      p = &workQueue;
      while ((q = *p)) {
          if (q->client && q->client->clientGone) {
-@@ -563,6 +576,7 @@ ProcessWorkQueueZombies(void)
+@@ -563,6 +576,7 @@
          }
      }
      workQueueLast = p;
@@ -101,7 +92,7 @@ index 331ccfb96..195765b3e 100644
  }
  
  Bool
-@@ -578,8 +592,10 @@ QueueWorkProc(Bool (*function) (ClientPtr pClient, void *closure),
+@@ -578,8 +592,10 @@
      q->client = client;
      q->closure = closure;
      q->next = NULL;
@@ -112,11 +103,8 @@ index 331ccfb96..195765b3e 100644
      return TRUE;
  }
  
-diff --git a/dix/enterleave.c b/dix/enterleave.c
-index fe39ac1b5..315cdc633 100644
---- a/dix/enterleave.c
-+++ b/dix/enterleave.c
-@@ -1540,6 +1540,8 @@ DeviceFocusEvents(DeviceIntPtr dev, WindowPtr from, WindowPtr to, int mode)
++++ ./dix/enterleave.c
+@@ -1541,6 +1541,8 @@
      }
  }
  
@@ -125,7 +113,7 @@ index fe39ac1b5..315cdc633 100644
  /**
   * Figure out if focus events are necessary and send them to the
   * appropriate windows.
-@@ -1550,6 +1552,9 @@ DeviceFocusEvents(DeviceIntPtr dev, WindowPtr from, WindowPtr to, int mode)
+@@ -1551,6 +1553,9 @@
  void
  DoFocusEvents(DeviceIntPtr pDev, WindowPtr from, WindowPtr to, int mode)
  {
@@ -135,11 +123,8 @@ index fe39ac1b5..315cdc633 100644
      if (!IsKeyboardDevice(pDev))
          return;
  
-diff --git a/dix/main.c b/dix/main.c
-index 38e29cebb..e4957e9bc 100644
---- a/dix/main.c
-+++ b/dix/main.c
-@@ -268,6 +268,7 @@ dix_main(int argc, char *argv[], char *envp[])
++++ ./dix/main.c
+@@ -268,6 +268,7 @@
          }
  
          NotifyParentProcess();
@@ -147,11 +132,8 @@ index 38e29cebb..e4957e9bc 100644
  
          InputThreadInit();
  
-diff --git a/include/os.h b/include/os.h
-index 7db24088f..b782360bc 100644
---- a/include/os.h
-+++ b/include/os.h
-@@ -557,6 +557,8 @@ enum ExitCode {
++++ ./include/os.h
+@@ -557,6 +557,8 @@
  extern _X_EXPORT void
  ddxGiveUp(enum ExitCode error);
  extern _X_EXPORT void
@@ -160,11 +142,8 @@ index 7db24088f..b782360bc 100644
  ddxInputThreadInit(void);
  extern _X_EXPORT int
  TimeSinceLastInputEvent(void);
-diff --git a/include/xkbfile.h b/include/xkbfile.h
-index f93d31ab0..f65338ac4 100644
---- a/include/xkbfile.h
-+++ b/include/xkbfile.h
-@@ -79,6 +79,36 @@ typedef void (*XkbFileAddOnFunc) (FILE * /* file */ ,
++++ ./include/xkbfile.h
+@@ -79,6 +79,36 @@
  
  /***====================================================================***/
  
@@ -201,32 +180,8 @@ index f93d31ab0..f65338ac4 100644
  _XFUNCPROTOBEGIN
  
  extern _X_EXPORT char *XkbIndentText(unsigned   /* size */
-diff --git a/os/connection.c b/os/connection.c
-index 544d05723..f61302b50 100644
---- a/os/connection.c
-+++ b/os/connection.c
-@@ -242,7 +242,7 @@ void
- CreateWellKnownSockets(void)
- {
-     int i;
--    int partial = 0;
-+    int partial;
- 
-     /* display is initialized to "0" by main(). It is then set to the display
-      * number if specified on the command line. */
-@@ -281,6 +281,7 @@ CreateWellKnownSockets(void)
-         int fd = _XSERVTransGetConnectionNumber(ListenTransConns[i]);
- 
-         ListenTransFds[i] = fd;
-+        _XSERVTransSetOption(ListenTransConns[i], TRANS_CLOSEONEXEC, 0);
-         SetNotifyFd(fd, EstablishNewConnections, X_NOTIFY_READ, NULL);
- 
-         if (!_XSERVTransIsLocal(ListenTransConns[i]))
-diff --git a/os/osinit.c b/os/osinit.c
-index 8575319ff..a6d0dfccc 100644
---- a/os/osinit.c
-+++ b/os/osinit.c
-@@ -170,13 +170,11 @@ OsInit(void)
++++ ./os/osinit.c
+@@ -170,13 +170,11 @@
  #endif
  
      if (!been_here) {
@@ -242,11 +197,8 @@ index 8575319ff..a6d0dfccc 100644
              SIGXCPU,
              SIGXFSZ,
  #ifdef SIGEMT
-diff --git a/os/utils.c b/os/utils.c
-index f0d022fba..ab57bc600 100644
---- a/os/utils.c
-+++ b/os/utils.c
-@@ -214,6 +214,8 @@ OsSignal(int sig, OsSigHandlerPtr handler)
++++ ./os/utils.c
+@@ -214,6 +214,8 @@
  {
  #if defined(WIN32) && !defined(__CYGWIN__)
      return signal(sig, handler);
@@ -255,7 +207,7 @@ index f0d022fba..ab57bc600 100644
  #else
      struct sigaction act, oact;
  
-@@ -234,7 +236,7 @@ OsSignal(int sig, OsSigHandlerPtr handler)
+@@ -234,7 +236,7 @@
   * server at a time.  This keeps the servers from stomping on each other
   * if the user forgets to give them different display numbers.
   */
@@ -264,7 +216,7 @@ index f0d022fba..ab57bc600 100644
  #define LOCK_TMP_PREFIX "/.tX"
  #define LOCK_PREFIX "/.X"
  #define LOCK_SUFFIX "-lock"
-@@ -326,7 +328,7 @@ LockServer(void)
+@@ -326,7 +328,7 @@
      i = 0;
      haslock = 0;
      while ((!haslock) && (i++ < 3)) {
@@ -273,7 +225,7 @@ index f0d022fba..ab57bc600 100644
          if (haslock) {
              /*
               * We're done.
-@@ -1421,6 +1423,10 @@ static struct pid {
+@@ -1421,6 +1423,10 @@
      int pid;
  } *pidlist;
  
@@ -284,7 +236,7 @@ index f0d022fba..ab57bc600 100644
  void *
  Popen(const char *command, const char *type)
  {
-@@ -1484,8 +1490,11 @@ Popen(const char *command, const char *type)
+@@ -1484,8 +1490,11 @@
              }
              close(pdes[1]);
          }
@@ -298,11 +250,8 @@ index f0d022fba..ab57bc600 100644
      }
  
      /* Avoid EINTR during stdio calls */
-diff --git a/present/present.h b/present/present.h
-index d41b36033..80f1c6345 100644
---- a/present/present.h
 +++ b/present/present.h
-@@ -93,6 +93,9 @@ typedef Bool (*present_flip_ptr) (RRCrtcPtr crtc,
+@@ -93,6 +93,9 @@
                                    uint64_t target_msc,
                                    PixmapPtr pixmap,
                                    Bool sync_flip);
@@ -312,7 +261,7 @@ index d41b36033..80f1c6345 100644
  /* Flip pixmap for window, return false if it didn't happen.
   *
   * Like present_flip_ptr, additionally with:
-@@ -134,6 +137,7 @@ typedef struct present_screen_info {
+@@ -134,6 +137,7 @@
      uint32_t                            capabilities;
      present_check_flip_ptr              check_flip;
      present_flip_ptr                    flip;
@@ -320,11 +269,8 @@ index d41b36033..80f1c6345 100644
      present_unflip_ptr                  unflip;
      present_check_flip2_ptr             check_flip2;
  
-diff --git a/present/present_scmd.c b/present/present_scmd.c
-index 239055bc1..bfb4c9228 100644
---- a/present/present_scmd.c
 +++ b/present/present_scmd.c
-@@ -599,6 +599,8 @@ present_execute(present_vblank_ptr vblank, uint64_t ust, uint64_t crtc_msc)
+@@ -599,6 +599,8 @@
                      damage = &window->clipList;
  
                  DamageDamageRegion(&vblank->window->drawable, damage);
@@ -333,11 +279,8 @@ index 239055bc1..bfb4c9228 100644
                  return;
              }
  
-diff --git a/xkb/ddxLoad.c b/xkb/ddxLoad.c
-index f9b7b06d9..f4b2aeddc 100644
---- a/xkb/ddxLoad.c
-+++ b/xkb/ddxLoad.c
-@@ -56,6 +56,9 @@ THE USE OR PERFORMANCE OF THIS SOFTWARE.
++++ ./xkb/ddxLoad.c
+@@ -56,6 +56,9 @@
  #define PATHSEPARATOR "/"
  #endif
  
@@ -347,7 +290,7 @@ index f9b7b06d9..f4b2aeddc 100644
  static unsigned
  LoadXKM(unsigned want, unsigned need, const char *keymap, XkbDescPtr *xkbRtrn);
  
-@@ -152,6 +155,25 @@ RunXkbComp(xkbcomp_buffer_callback callback, void *userdata)
+@@ -152,6 +155,25 @@
                   xkm_output_dir, keymap) == -1)
          buf = NULL;
  

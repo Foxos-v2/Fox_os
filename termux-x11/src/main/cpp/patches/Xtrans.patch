@@ -1,7 +1,4 @@
-diff --git a/Xtranssock.c b/Xtranssock.c
-index a313b46..2d7a1f9 100644
---- a/Xtranssock.c
-+++ b/Xtranssock.c
++++ ./Xtranssock.c
 @@ -215,20 +215,28 @@ is_numeric (const char *str)
  
  
@@ -39,10 +36,7 @@ index a313b46..2d7a1f9 100644
  #endif /* ICE_t */
  
  
-diff --git a/Xtransutil.c b/Xtransutil.c
-index 5026205..ede374e 100644
---- a/Xtransutil.c
-+++ b/Xtransutil.c
++++ ./Xtransutil.c
 @@ -468,7 +468,7 @@ trans_mkdir(const char *path, int mode)
  	 * certain security implications. If effective user ID
  	 * is != 0: fail as we may not be able to meet them.
