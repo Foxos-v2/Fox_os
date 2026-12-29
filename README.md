@@ -1,6 +1,6 @@
 # FoxOS v2（Fox_os）
 
-本仓库是个人维护的 **FoxOS v2**，基于 Termux 定制，**不是 Termux 官方仓库**。在 Termux 的基础上集成了 Android Linux 终端与桌面、X11、Wine、PRoot Linux 桌面、文件浏览、IDE 和 AI 面板等，当前发布版本为 **0.118-Foxos_v2**。
+本仓库是个人维护的 **FoxOS v2**，复刻自 [jiaxinchen-max/termux-app](https://github.com/jiaxinchen-max/termux-app)，基于 Termux 定制，**不是 Termux 官方仓库**。在 Termux 的基础上集成了 Android Linux 终端与桌面、X11、Wine、PRoot Linux 桌面、文件浏览、IDE 和 AI 面板等，当前发布版本为 **0.118-Foxos_v2**。
 
 > 私有 A4K / FoxOS 扩展模块（`com.a4k.integrated.*`，任务管理器、AI 工具链、界面背景等）没有放在公开源码里。要使用完整功能请安装下方发布的 APK；只用公开分支重新编译会丢失这些模块。
 
