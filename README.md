@@ -1,6 +1,6 @@
 # FoxOS v2（Fox_os）
 
-本仓库是个人维护的 **FoxOS v2**，复刻自 [jiaxinchen-max/termux-app](https://github.com/jiaxinchen-max/termux-app)，基于 Termux 定制，**不是 Termux 官方仓库**。在 Termux 的基础上集成了 Android Linux 终端与桌面、X11、Wine、PRoot Linux 桌面、文件浏览、IDE 和 AI 面板等，当前发布版本为 **0.118-Foxos_v2**。
+本仓库是个人维护的 **FoxOS v2**，复刻自 [jiaxinchen-max/termux-app](https://github.com/jiaxinchen-max/termux-app)，基于 Termux 定制，**不是 Termux 官方仓库**。在 Termux 的基础上集成了 Android Linux 终端与桌面、X11、Wine、PRoot Linux 桌面、文件浏览、IDE 和 AI 面板等，当前发布版本为 **0.118-Foxos**。
 
 > 私有 A4K / FoxOS 扩展模块（`com.a4k.integrated.*`，任务管理器、AI 工具链、界面背景等）没有放在公开源码里。要使用完整功能请安装下方发布的 APK；只用公开分支重新编译会丢失这些模块。
 
@@ -8,12 +8,14 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| [终端.apk](终端.apk) | 0.118-Foxos_v2，versionCode 118257，51,479,121 字节<br>SHA-256 `df1426bdf1fa471e520d9a885c670e627d599f0ff6ce1532c7fef1220c98c2f9` |
+| [终端.apk](终端.apk) | 0.118-Foxos，versionCode 118257，54,534,630 字节<br>SHA-256 `283fbd04d31aea4274488bddc069d7a485bf8946a903e18b61faf55e19d78c84` |
 | [修改说明.md](修改说明.md) | 版本说明、安装方法、权限、离线使用及逐项改动 |
 | [更新记录与源码.md](更新记录与源码.md) | 2026-12-28 至 2026-12-29 更新记录与源码对照 |
 | [源码.zip](源码.zip) | 相对原始 APK 的修改/新增 smali、diff 和打包脚本（不是完整反编译源码） |
 
 安装：直接覆盖安装即可（版本号 118257）。如果系统不允许覆盖，请先备份 `/data/data/com.termux` 下的数据（至少 `home`、`usr`），卸载重装会清空数据。
+
+本版替换了有问题的 `0.118-Foxos_v2`：APK 版本名恢复为 `0.118-Foxos`，versionCode 保持 118257，并取消 APK 体积压缩；此前的功能修复全部保留。
 
 ## Box64 / Box86（glibc）
 
@@ -38,7 +40,7 @@ Box64 采用官方 Android glibc 目标（`WINLATOR_GLIBC=1`）；在 FoxOS 中�
 - AI 面板“＋”旁齿轮：模型与推理等级选择、智能体团队协作开关；修复登录状态、模型刷新、推理等级和面板闪退问题。
 - 历史页“余额充值”在未登录付费模型下禁用。
 - 悬浮球恢复原版实现；AI 仍是 Termux 内的非全屏 Dialog。
-- APK 体积由 54.5 MB 压缩到 51.48 MB，没有删除任何功能文件。
+- 按反馈修正版本：恢复 `0.118-Foxos` 版本名，versionCode 保持 118257；取消体积压缩，APK 为 54.53 MB，功能改动全部保留。
 
 更详细的说明见 [修改说明.md](修改说明.md)。
 
