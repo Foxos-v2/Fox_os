@@ -1,9 +1,41 @@
-how to build
+# FoxOS v2（Fox_os）
 
-git clone -b master-x11-submodule https://github.com/jiaxinchen-max/termux-app &&
-cd termux-app &&
-git submodule update --init --recursive &&
-./gradlew syncDebugLibJars &&
-./gradlew assembleDebug
+本仓库是个人维护的 **FoxOS v2**，基于 Termux 定制，**不是 Termux 官方仓库**。在 Termux 的基础上集成了 Android Linux 终端与桌面、X11、Wine、PRoot Linux 桌面、文件浏览、IDE 和 AI 面板等，当前发布版本为 **0.118-Foxos_v2**。
 
-then, wait for a while.
+> 私有 A4K / FoxOS 扩展模块（`com.a4k.integrated.*`，任务管理器、AI 工具链、界面背景等）没有放在公开源码里。要使用完整功能请安装下方发布的 APK；只用公开分支重新编译会丢失这些模块。
+
+## 最新版本
+
+| 文件 | 说明 |
+| --- | --- |
+| [终端.apk](终端.apk) | 0.118-Foxos_v2，versionCode 118257，51,479,121 字节<br>SHA-256 `df1426bdf1fa471e520d9a885c670e627d599f0ff6ce1532c7fef1220c98c2f9` |
+| [修改说明.md](修改说明.md) | 版本说明、安装方法、权限、离线使用及逐项改动 |
+| [更新记录与源码.md](更新记录与源码.md) | 2026-12-28 至 2026-12-29 更新记录与源码对照 |
+| [源码.zip](源码.zip) | 相对原始 APK 的修改/新增 smali、diff 和打包脚本（不是完整反编译源码） |
+
+安装：直接覆盖安装即可（版本号 118257）。如果系统不允许覆盖，请先备份 `/data/data/com.termux` 下的数据（至少 `home`、`usr`），卸载重装会清空数据。
+
+## 本次版本重点
+
+- 任务管理器缩放统一到 AI 面板的 `DialogDrag`，标题栏加减按钮读取窗口实际尺寸。
+- 自定义按钮长按菜单改为居中可滚动列表；图标选择请求码与终端背景选择隔离（104 → 19104）。
+- Termux API 组件下载/重试 60 秒超时，失败显示“重试 / 继续使用终端”双按钮。
+- X11 附加键盘修复：纯 Overlay、不顶起 X11 视口、透明度只作用于黑色背景板、焦点不再被抢、画中画逻辑修正。
+- AI 窗口和任务管理器在窄宽度下保留关闭按钮；AI 历史会话支持后台运行进度与重新挂载。
+- AI 面板“＋”旁齿轮：模型与推理等级选择、智能体团队协作开关；修复登录状态、模型刷新、推理等级和面板闪退问题。
+- 历史页“余额充值”在未登录付费模型下禁用。
+- 悬浮球恢复原版实现；AI 仍是 Termux 内的非全屏 Dialog。
+- APK 体积由 54.5 MB 压缩到 51.48 MB，没有删除任何功能文件。
+
+更详细的说明见 [修改说明.md](修改说明.md)。
+
+## 源码与分支
+
+- 当前公开源码的开发分支是 `master-x11-submodule-tmp`；模块结构、构建方式和测试要求以该分支的 README 为准。
+- `main` 分支保存发布 APK、修改说明和源码差异包。本次补丁涉及 `classes2/7/8/21`，`classes19` 未改动。
+- 完整反编译源码（classes2/7/8/19/21）体积较大，没有放入 `源码.zip`。
+- 公开仓库不包含私有 A4K / FoxOS 模块源码；这些模块只存在于发布 APK 所基于的私有构建中。
+
+## 许可
+
+Termux 原始代码及相关库仍遵循 [LICENSE.md](LICENSE.md) 中的 GPLv3 及相关例外条款；本仓库是在其基础上的修改版。
