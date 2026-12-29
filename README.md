@@ -15,6 +15,19 @@
 
 安装：直接覆盖安装即可（版本号 118257）。如果系统不允许覆盖，请先备份 `/data/data/com.termux` 下的数据（至少 `home`、`usr`），卸载重装会清空数据。
 
+## Box64 / Box86（glibc）
+
+来自 [box86-box64](https://github.com/Foxos-v2/box86-box64) 的最新 glibc 构建：
+
+| 文件 | 说明 |
+| --- | --- |
+| [box64](box64) | Box64 0.4.5，AArch64 glibc，已启用 Dynarec + Box32 |
+| [box86](box86) | Box86 0.3.9，armhf glibc，已启用 Dynarec |
+| [SHA256SUMS](SHA256SUMS) | 两个二进制的校验和 |
+| [BUILD-INFO.md](BUILD-INFO.md) | 构建环境、编译标志与校验信息 |
+
+Box64 采用官方 Android glibc 目标（`WINLATOR_GLIBC=1`）；在 FoxOS 中由启动脚本自动把解释器和 rpath 指向 `$PREFIX/glibc/lib`。Box86 需要 32 位 ARM 的 glibc 运行环境；只有 aarch64 glibc 时请使用 Box64 的 Box32。
+
 ## 本次版本重点
 
 - 任务管理器缩放统一到 AI 面板的 `DialogDrag`，标题栏加减按钮读取窗口实际尺寸。
