@@ -2,7 +2,7 @@
 
 本仓库是个人维护的 **FoxOS v2**，复刻自 [jiaxinchen-max/termux-app](https://github.com/jiaxinchen-max/termux-app)，基于 Termux 定制，**不是 Termux 官方仓库**。在 Termux 的基础上集成了 Android Linux 终端与桌面、X11、Wine、PRoot Linux 桌面、文件浏览、IDE 和 AI 面板等，当前发布版本为 **0.118-Foxos**。
 
-> 私有 A4K / FoxOS 扩展模块（`com.a4k.integrated.*`，任务管理器、AI 工具链、界面背景等）没有放在公开源码里。要使用完整功能请安装下方发布的 APK；只用公开分支重新编译会丢失这些模块。
+> 私有 A4K / FoxOS 扩展模块（`com.a4k.integrated.*`，任务管理器、AI 工具链、界面背景等）没有放在公开源码里。要使用完整功能请安装下方发布的 APK，并导入 v2 Release 中的数据包；只用公开分支重新编译会丢失这些模块。
 
 ## 最新版本
 
@@ -12,10 +12,24 @@
 | [修改说明.md](修改说明.md) | 版本说明、安装方法、权限、离线使用及逐项改动 |
 | [更新记录与源码.md](更新记录与源码.md) | 2026-12-28 至 2026-12-29 更新记录与源码对照 |
 | [源码.zip](源码.zip) | 相对原始 APK 的修改/新增 smali、diff 和打包脚本（不是完整反编译源码） |
+| [数据包说明.md](数据包说明.md) | 数据包列表、SHA-256、安装步骤与更新说明 |
 
 安装：直接覆盖安装即可（版本号 118257）。如果系统不允许覆盖，请先备份 `/data/data/com.termux` 下的数据（至少 `home`、`usr`），卸载重装会清空数据。
 
 本版替换了有问题的 `0.118-Foxos_v2`：APK 版本名恢复为 `0.118-Foxos`，versionCode 保持 118257，并取消 APK 体积压缩；此前的功能修复全部保留。
+
+## 数据包（FoxOS 完整环境）
+
+FoxOS 不只是一个终端 APK。完整的 FoxOS 由 `终端.apk` 加上三个数据包组成：Termux 基础备份、Debian 容器和 glibc 核心组件。数据包约 2.0 GiB（全部解压后约 7.4 GiB），超过 Git 单文件限制，因此放在 [FoxOS v2 Release](https://github.com/Foxos-v2/Fox_os/releases/tag/v2) 中：
+
+| 文件 | 说明 |
+| --- | --- |
+| `termux.tar.xz` | Termux 完整备份 |
+| `debian.tar.xz` | Debian / proot-distro 容器 |
+| `glibc.tar.xz` | glibc 核心组件 |
+| `fox.sh` | 一键安装脚本 |
+
+把三个压缩包和 `fox.sh` 放到 `/sdcard/`，然后在 FoxOS 终端运行 `bash /sdcard/fox.sh`。完整 SHA-256、安装步骤和注意事项见 [数据包说明.md](数据包说明.md)。
 
 ## Box64 / Box86（glibc）
 
