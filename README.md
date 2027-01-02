@@ -31,6 +31,8 @@ FoxOS 不只是一个终端 APK。完整的 FoxOS 由 `终端.apk` 加上三个�
 
 把三个压缩包和 `fox.sh` 放到 `/sdcard/`，然后在 FoxOS 终端运行 `bash /sdcard/fox.sh`。完整 SHA-256、安装步骤和注意事项见 [数据包说明.md](数据包说明.md)。
 
+旧版 v2 的 Debian 数据包仍保留在 [v2 Release](https://github.com/Foxos-v2/Fox_os/releases/tag/v2)。
+
 ## Box64 / Box86（glibc）
 
 来自 [box86-box64](https://github.com/Foxos-v2/box86-box64) 的最新 glibc 构建：
