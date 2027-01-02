@@ -1,0 +1,27 @@
+name: Restore FoxOS v2 data assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assemble and upload old v2 data packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for spec in             "termux.tar.xz e4eac376ee8962c1f3c580a58a590040ccf7f44a68d9bb2859b2a472fe679183"             "debian.tar.xz 452425cfa492a5f30f0013bfcd31e044eb565682ec32f66a91000ac0eef5ae33"             "glibc.tar.xz 535b54f9110330c66f90da6ad5ec519ccd5a60d7931f018aa55ca3d3b1e7a090"; do
+            name="${spec%% *}"
+            expected="${spec##* }"
+            rm -rf parts
+            mkdir parts
+            gh release download v2 --repo "$GITHUB_REPOSITORY" --pattern "$name.part-*" --dir parts
+            cat parts/* > "$name"
+            test "$(sha256sum "$name" | awk '{print $1}')" = "$expected"
+            gh release upload v2 "$name" --repo "$GITHUB_REPOSITORY" --clobber
+          done
