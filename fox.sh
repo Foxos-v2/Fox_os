@@ -157,13 +157,13 @@ extract_with_progress() {
 
 show_banner() {
     printf '\033[2J\033[H'
-    printf "\033[38;5;27m███████╗ ██████╗ ██╗  ██╗       ██████╗ ███████╗\n"
-    printf "\033[38;5;27m██╔════╝██╔═══██╗╚██╗██╔╝      ██╔═══██╗██╔════╝\n"
-    printf "\033[38;5;27m█████╗  ██║   ██║ ╚███╔╝ █████╗██║   ██║███████╗\n"
-    printf "\033[38;5;45m██╔══╝  ██║   ██║ ██╔██╗ ╚════╝██║   ██║╚════██║\n"
-    printf "\033[38;5;45m██║     ╚██████╔╝██╔╝ ██╗      ╚██████╔╝███████║\n"
-    printf "\033[38;5;45m╚═╝      ╚═════╝ ╚═╝  ╚═╝       ╚═════╝ ╚══════╝\033[0m\n"
-    printf "${YELLOW}═════════════════ FOX-OS 系统 ═════════════════${NC}\n"
+    printf "\033[38;5;27m███████╗ ██████╗ ██╗  ██╗ ██████╗ ███████╗       ██╗   ██╗██████╗ \n"
+    printf "\033[38;5;27m██╔════╝██╔═══██╗╚██╗██╔╝██╔═══██╗██╔════╝       ██║   ██║╚════██╗\n"
+    printf "\033[38;5;27m█████╗  ██║   ██║ ╚███╔╝ ██║   ██║███████╗█████╗ ██║   ██║ █████╔╝\n"
+    printf "\033[38;5;45m██╔══╝  ██║   ██║ ██╔██╗ ██║   ██║╚════██║╚════╝ ╚██╗ ██╔╝ ╚═══██╗\n"
+    printf "\033[38;5;45m██║     ╚██████╔╝██╔╝ ██╗╚██████╔╝███████║       ╚████╔╝ ██████╔╝\n"
+    printf "\033[38;5;45m╚═╝      ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝        ╚═══╝  ╚═════╝ \033[0m\n"
+    printf "${YELLOW}═════════════════ FOX-OS-v2 系统 ═════════════════${NC}\n"
     printf "${CYAN}本仿真器由 b站狐尼克的梦 构建，在此感谢所有对我有所帮助的人${NC}\n"
     printf "${YELLOW}Afei, Asai, waim908, Deemo, 小白一枚, 莫泽, 咔咔龙, hostei 等大佬帮助${NC}\n"
     printf "${GREEN}感谢 mobox 开发人员，感谢所有对模拟器付出的人${NC}\n\n"
@@ -201,8 +201,8 @@ show_step $current_step $total_steps "恢复完整备份"
 extract_with_progress "/sdcard/termux.tar.xz" "/data/data/com.termux/files" "Termux 完整备份"
 ((current_step++))
 
-show_step $current_step $total_steps "安装 Debian 环境"
-extract_with_progress "/sdcard/debian.tar.xz" "/data/data/com.termux/files" "Debian 容器"
+show_step $current_step $total_steps "安装 Kali 环境"
+extract_with_progress "/sdcard/kali.tar.xz" "/data/data/com.termux/files" "Kali 容器"
 ((current_step++))
 
 show_step $current_step $total_steps "安装 glibc 核心组件"
@@ -220,22 +220,22 @@ show_step $current_step $total_steps "系统自动修复"
 printf "${BOLD}  按回车开始系统修复（10 秒后自动继续）...${NC}\n"
 read -r -t 10
 
-printf "\n${YELLOW}  修复 Debian 用户配置...${NC}\n"
-if proot-distro login debian --shared-tmp -- /bin/bash -c 'apt-get update && apt-get reinstall sudo -y'; then
+printf "\n${YELLOW}  修复 Kali 用户配置...${NC}\n"
+if pd login kali --shared-tmp -- /bin/bash -c 'apt-get update && apt-get reinstall sudo -y'; then
     success "sudo 安装成功"
-    proot-distro login debian --shared-tmp -- /bin/bash -c \
+    pd login kali --shared-tmp -- /bin/bash -c \
         'echo "user ALL=(ALL:ALL) ALL" >> /etc/sudoers'
     success "sudo 配置完成"
 else
     error "sudo 安装失败"
 fi
 
-proot-distro login debian --shared-tmp -- /bin/bash -c 'dpkg --configure -a'
-success "Debian 包修复完成"
+pd login kali --shared-tmp -- /bin/bash -c 'dpkg --configure -a'
+success "Kali 包修复完成"
 
 if [ "$processor_choice" == "2" ]; then
     printf "\n${YELLOW}  检测到天玑或其它处理器，正在调整环境变量配置...${NC}\n"
-    proot-distro login debian --shared-tmp -- /bin/bash -c '
+    pd login kali --shared-tmp -- /bin/bash -c '
         PROFILE_PATH="/home/fox/.profile"
         if [ -f "$PROFILE_PATH" ]; then
             cp "$PROFILE_PATH" "${PROFILE_PATH}.bak"
@@ -256,12 +256,12 @@ success "系统修复完成"
 ((current_step++))
 
 show_step $current_step $total_steps "安装完成"
-printf "\033[38;5;27m███████╗ ██████╗ ██╗  ██╗       ██████╗ ███████╗\n"
-printf "\033[38;5;27m██╔════╝██╔═══██╗╚██╗██╔╝      ██╔═══██╗██╔════╝\n"
-printf "\033[38;5;27m█████╗  ██║   ██║ ╚███╔╝ █████╗██║   ██║███████╗\n"
-printf "\033[38;5;45m██╔══╝  ██║   ██║ ██╔██╗ ╚════╝██║   ██║╚════██║\n"
-printf "\033[38;5;45m██║     ╚██████╔╝██╔╝ ██╗      ╚██████╔╝███████║\n"
-printf "\033[38;5;45m╚═╝      ╚═════╝ ╚═╝  ╚═╝       ╚═════╝ ╚══════╝\033[0m\n"
+printf "\033[38;5;27m███████╗ ██████╗ ██╗  ██╗ ██████╗ ███████╗       ██╗   ██╗██████╗ \n"
+printf "\033[38;5;27m██╔════╝██╔═══██╗╚██╗██╔╝██╔═══██╗██╔════╝       ██║   ██║╚════██╗\n"
+printf "\033[38;5;27m█████╗  ██║   ██║ ╚███╔╝ ██║   ██║███████╗█████╗ ██║   ██║ █████╔╝\n"
+printf "\033[38;5;45m██╔══╝  ██║   ██║ ██╔██╗ ██║   ██║╚════██║╚════╝ ╚██╗ ██╔╝ ╚═══██╗\n"
+printf "\033[38;5;45m██║     ╚██████╔╝██╔╝ ██╗╚██████╔╝███████║       ╚████╔╝ ██████╔╝\n"
+printf "\033[38;5;45m╚═╝      ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝        ╚═══╝  ╚═════╝ \033[0m\n"
 divider
 printf "${BOLD}  使用说明：${NC}\n"
 printf "  ${YELLOW}▶ 启动命令: ${GREEN}Foxos${NC}\n"
@@ -270,5 +270,5 @@ printf "  ${YELLOW}▶ 技术支持: ${CYAN}https://fox-os.com${NC}\n"
 printf "  ${YELLOW}▶ 问题反馈: ${CYAN}QQ：837746893${NC}\n"
 divider
 printf "\n${RED}  请杀后台后重新进入系统以应用所有更改！${NC}\n"
-printf "\n${GREEN}  安装已完成！感谢您使用 FOX-OS 系统！${NC}\n"
+printf "\n${GREEN}  安装已完成！感谢您使用 FOX-OS-v2 系统！${NC}\n"
 exit 0
