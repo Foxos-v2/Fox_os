@@ -20,12 +20,12 @@
 
 ## 数据包（FoxOS 完整环境）
 
-FoxOS 不只是一个终端 APK。完整的 FoxOS 由 `终端.apk` 加上三个数据包组成：Termux 基础备份、Debian 容器和 glibc 核心组件。数据包约 2.0 GiB（全部解压后约 7.4 GiB），超过 Git 单文件限制，因此放在 [FoxOS v2 Release](https://github.com/Foxos-v2/Fox_os/releases/tag/v2) 中：
+FoxOS 不只是一个终端 APK。完整的 FoxOS 由 `终端.apk` 加上三个数据包组成：Termux 基础备份、Kali 容器和 glibc 核心组件。数据包约 2.16 GiB，超过 Git 单文件限制，因此放在 [FoxOS v2 Release](https://github.com/Foxos-v2/Fox_os/releases/tag/v2) 中：
 
 | 文件 | 说明 |
 | --- | --- |
 | `termux.tar.xz` | Termux 完整备份 |
-| `debian.tar.xz` | Debian / proot-distro 容器 |
+| `kali.tar.xz` | Kali / proot-distro 容器 |
 | `glibc.tar.xz` | glibc 核心组件 |
 | `fox.sh` | 一键安装脚本 |
 
@@ -44,7 +44,18 @@ FoxOS 不只是一个终端 APK。完整的 FoxOS 由 `终端.apk` 加上三个�
 
 Box64 采用官方 Android glibc 目标（`WINLATOR_GLIBC=1`）；在 FoxOS 中由启动脚本自动把解释器和 rpath 指向 `$PREFIX/glibc/lib`。Box86 需要 32 位 ARM 的 glibc 运行环境；只有 aarch64 glibc 时请使用 Box64 的 Box32。
 
-## 本次版本重点
+## 2026-12-31 数据包更新
+
+- 采用 Kali 容器，替换原 Debian 容器。
+- 支持全特效。
+- glibc 数据包新增 wrapper 驱动（Bionic）。
+- 修复 Vortek 运行。
+- 修复旧数据包的部分问题。
+- Termux 环境全新打包。
+- 修复 Mesa 加速问题。
+- 数据包与 `fox.sh` 已更新；APK 仍为 0.118-Foxos。
+
+## APK 0.118-Foxos 版本重点
 
 - 任务管理器缩放统一到 AI 面板的 `DialogDrag`，标题栏加减按钮读取窗口实际尺寸。
 - 自定义按钮长按菜单改为居中可滚动列表；图标选择请求码与终端背景选择隔离（104 → 19104）。
